@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+/* Purple, a yellow frame, and red, yellow and blue dots. These values are the
+   dark theme; the light theme (the default) remaps them further down. */
+@theme {
+  --color-door-950: #160a24;
+  --color-door-900: #22113a;
+  --color-door-800: #311a52;
+  --color-door-700: #46236c;
+  --color-door-500: #6b3fa0;
+  --color-door-300: #b79ad8;
+  --color-frame: #f4c430;
+  --color-frame-dark: #c99a14;
+  --color-cream: #fff7e6;
+  --color-ink: #1e1426;
+  --color-ok: #2f9e44;
+  --color-bad: #e4312b;
+  /* Theme-aware roles: overlays, big titles, highlighted text. */
+  --color-veil: #ffffff;
+  --color-title: #f4c430;
+  --color-accent: #f4c430;
+  --color-dot-red: #e4312b;
+  --color-dot-yellow: #f4c430;
+  --color-dot-blue: #2e76d2;
+
+  --font-display: var(--font-barlow), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  /* Marker-pen titles; Caveat Brush fills in Turkish letters. */
+  --font-marker: var(--font-permanent-marker), var(--font-caveat-brush), cursive;
+  /* Handwritten hints: what to do now. */
+  --font-hand: var(--font-caveat-brush), cursive;
+
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-rise: rise 0.5s ease-out both;
+  --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
+  /* "backwards" so classes like opacity-35 still win once it has played. */
+  --animate-tile-in: tile-in 0.4s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+  --animate-float-up: float-up 0.8s ease-out 0.3s backwards;
+  --animate-wiggle: wiggle 2.4s ease-in-out infinite;
+  --animate-shake: shake 0.42s ease-in-out infinite;
+  --animate-slide-in: slide-in 0.5s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+  --animate-grow-up: grow-up 0.9s cubic-bezier(0.2, 1.1, 0.4, 1) backwards;
+  --animate-bounce-soft: bounce-soft 1.4s ease-in-out infinite;
+  --animate-shine: shine 2.8s ease-in-out infinite;
+
+  @keyframes pop {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes rise {
+    from { transform: translateY(24px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    20% { transform: translateX(-4px) rotate(-0.8deg); }
+    40% { transform: translateX(4px) rotate(0.8deg); }
+    60% { transform: translateX(-3px) rotate(-0.5deg); }
+    80% { transform: translateX(3px) rotate(0.5deg); }
+  }
+  @keyframes slide-in {
+    from { transform: translateX(-40px); opacity: 0; }
+  }
+  @keyframes grow-up {
+    from { transform: scaleY(0); }
+  }
+  @keyframes bounce-soft {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-8px) rotate(8deg); }
+  }
+  @keyframes shine {
+    0%, 60% { transform: translateX(-120%) skewX(-20deg); }
+    100% { transform: translateX(220%) skewX(-20deg); }
+  }
+  @keyframes tile-in {
+    from { transform: translateY(14px) scale(0.9); opacity: 0; }
+  }
+  @keyframes float-up {
+    from { transform: translateY(18px) scale(0.7); opacity: 0; }
+  }
+  @keyframes wiggle {
+    0%, 100% { rotate: -3deg; }
+    50% { rotate: 3deg; }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+}
+
+/* Light theme: white page, black titles, the logo's coloured dots. */
+:root[data-theme="light"] {
+  --color-door-950: #ffffff;
+  --color-door-900: #ffffff;
+  --color-door-800: #ffffff;
+  --color-door-700: #f3eefa;
+  --color-door-300: #7c5aa8;
+  --color-cream: #1e1426;
+  --color-veil: #1e1426;
+  --color-title: #111111;
+  --color-accent: #6b3fa0;
+  --field-bg: #ffffff;
+  --glow: transparent;
+  color-scheme: light;
+}
+
+:root {
+  --field-bg: rgb(0 0 0 / 0.25);
+  --glow: rgb(107 63 160 / 0.55);
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-door-900);
+  color: var(--color-cream);
+}
+
+/* Scattered red, yellow and blue dots, like the ones between the logo's letters. */
+body {
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  background-color: var(--color-door-900);
+  background-image:
+    radial-gradient(circle at 6% 14%, var(--color-dot-red) 0 7px, transparent 8px),
+    radial-gradient(circle at 15% 72%, var(--color-dot-blue) 0 9px, transparent 10px),
+    radial-gradient(circle at 4% 92%, var(--color-dot-yellow) 0 6px, transparent 7px),
+    radial-gradient(circle at 27% 6%, var(--color-dot-yellow) 0 5px, transparent 6px),
+    radial-gradient(circle at 42% 96%, var(--color-dot-red) 0 6px, transparent 7px),
+    radial-gradient(circle at 63% 4%, var(--color-dot-blue) 0 6px, transparent 7px),
+    radial-gradient(circle at 78% 90%, var(--color-dot-yellow) 0 8px, transparent 9px),
+    radial-gradient(circle at 90% 10%, var(--color-dot-red) 0 9px, transparent 10px),
+    radial-gradient(circle at 96% 52%, var(--color-dot-yellow) 0 6px, transparent 7px),
+    radial-gradient(circle at 86% 68%, var(--color-dot-blue) 0 5px, transparent 6px),
+    radial-gradient(circle at 3% 45%, var(--color-dot-blue) 0 5px, transparent 6px),
+    radial-gradient(circle at 20% 0%, var(--glow), transparent 55%);
+  background-attachment: fixed;
+}
+
+/* Where text fills the page (phones, the host's pages, and every question) the dots keep to the
+   two edges, so none ends up behind a word. */
+:root {
+  --edge-dots:
+    radial-gradient(circle at 1px 17%, var(--color-dot-red) 0 6px, transparent 7px),
+    radial-gradient(circle at 0 48%, var(--color-dot-blue) 0 7px, transparent 8px),
+    radial-gradient(circle at 1px 83%, var(--color-dot-yellow) 0 6px, transparent 7px),
+    radial-gradient(circle at 100% 30%, var(--color-dot-yellow) 0 7px, transparent 8px),
+    radial-gradient(circle at calc(100% - 1px) 64%, var(--color-dot-red) 0 6px, transparent 7px),
+    radial-gradient(circle at 100% 93%, var(--color-dot-blue) 0 7px, transparent 8px),
+    radial-gradient(circle at 20% 0%, var(--glow), transparent 55%);
+}
+body:has(.with-windows, .host-page) {
+  background-image: var(--edge-dots);
+}
+@media (max-width: 767px) {
+  body {
+    background-image: var(--edge-dots);
+  }
+}
+
+/* The yellow peephole frame around important panels. */
+.frame {
+  border: 5px solid var(--color-frame);
+  border-radius: 20px;
+  box-shadow: 0 0 0 3px var(--color-frame-dark), 0 18px 40px rgb(0 0 0 / 0.35);
+}
+
+.panel {
+  background: color-mix(in srgb, var(--color-veil) 5%, var(--color-door-900));
+  border: 1px solid color-mix(in srgb, var(--color-veil) 12%, transparent);
+  border-radius: 16px;
+}
+
+.field {
+  width: 100%;
+  border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--color-veil) 18%, transparent);
+  background: var(--field-bg);
+  padding: 0.6rem 0.8rem;
+  color: var(--color-cream);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.field:focus {
+  border-color: var(--color-frame);
+}
+.field::placeholder {
+  color: color-mix(in srgb, var(--color-cream) 40%, transparent);
+}
+
+/* The players' windows: a purple house front with a lit window for everyone. */
+.building {
+  background: var(--color-door-500);
+  border-radius: 6px 6px 14px 14px;
+  box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.18), 0 10px 24px rgb(30 20 38 / 0.22);
+  position: relative;
+}
+.building.sticky {
+  position: sticky;
+}
+.building::before {
+  content: "";
+  position: absolute;
+  inset: 0 -6px auto;
+  height: 10px;
+  border-radius: 5px;
+  background: #8f62c9;
+}
+.window-pane {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--pane);
+  border: 4px solid #cdb6ea;
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  background: #ffd452;
+  overflow: hidden;
+  transition: background-color 0.35s;
+}
+.window-pane.is-dark {
+  background: #2a1346;
+}
+.window-pane img,
+.window-pane > span:first-child {
+  transition: opacity 0.35s, transform 0.35s, filter 0.35s;
+}
+.window-pane.is-dark img,
+.window-pane.is-dark > span:first-child {
+  opacity: 0.45;
+  filter: saturate(0.4);
+}
+.window-pane.is-right img {
+  animation: hop 0.7s cubic-bezier(0.3, 0, 0.3, 1) 0.2s 2;
+}
+@keyframes hop {
+  40% { transform: translateY(-14%); }
+}
+
+/* Verdict sticker: slaps onto the card a moment after it appears. */
+.sticker {
+  animation: sticker-in 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) 0.35s backwards;
+}
+@keyframes sticker-in {
+  from { transform: scale(0) translateY(-30px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hidden until the page is in the reader's language (app/layout.tsx). */
+html[data-wait] body {
+  visibility: hidden;
+}

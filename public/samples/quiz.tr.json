@@ -1,0 +1,299 @@
+{
+  "format": "quiz-night",
+  "version": 1,
+  "title": "Örnek quiz",
+  "description": "Oyunu denemek için on soru: metin, görsel ve video.",
+  "music_url": null,
+  "questions": [
+    {
+      "media_type": "none",
+      "media_url": null,
+      "youtube_id": null,
+      "youtube_start": null,
+      "youtube_end": null,
+      "media_duration_sec": null,
+      "time_limit_sec": 20,
+      "options_en": [
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune"
+      ],
+      "host_note": "Satürn 2025'te 270 uyduyu geçti; çoğu sadece birkaç kilometre genişliğinde.",
+      "reveal_media_type": "none",
+      "reveal_media_url": null,
+      "reveal_youtube_id": null,
+      "reveal_youtube_start": null,
+      "reveal_youtube_end": null,
+      "reveal_media_duration_sec": null,
+      "text": "Bilinen en çok uydusu olan gezegen hangisi?",
+      "options": [
+        "Jüpiter",
+        "Satürn",
+        "Uranüs",
+        "Neptün"
+      ],
+      "correct_index": 1
+    },
+    {
+      "media_type": "image_url",
+      "media_url": "/samples/windows.svg",
+      "youtube_id": null,
+      "youtube_start": null,
+      "youtube_end": null,
+      "media_duration_sec": null,
+      "time_limit_sec": 10,
+      "options_en": null,
+      "host_note": "Görselli soru. On saniye bilerek az.",
+      "reveal_media_type": "none",
+      "reveal_media_url": null,
+      "reveal_youtube_id": null,
+      "reveal_youtube_start": null,
+      "reveal_youtube_end": null,
+      "reveal_media_duration_sec": null,
+      "text": "Kaç pencerenin ışığı yanıyor?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "correct_index": 1
+    },
+    {
+      "media_type": "none",
+      "media_url": null,
+      "youtube_id": null,
+      "youtube_start": null,
+      "youtube_end": null,
+      "media_duration_sec": null,
+      "time_limit_sec": 20,
+      "options_en": [
+        "Sea otter",
+        "Penguin",
+        "Seal",
+        "Dolphin"
+      ],
+      "host_note": "",
+      "reveal_media_type": "none",
+      "reveal_media_url": null,
+      "reveal_youtube_id": null,
+      "reveal_youtube_start": null,
+      "reveal_youtube_end": null,
+      "reveal_media_duration_sec": null,
+      "text": "Uyurken sürüklenmemek için el ele tutuşan hayvan hangisi?",
+      "options": [
+        "Su samuru",
+        "Penguen",
+        "Fok",
+        "Yunus"
+      ],
+      "correct_index": 0
+    },
+    {
+      "media_type": "none",
+      "media_url": null,
+      "youtube_id": null,
+      "youtube_start": null,
+      "youtube_end": null,
+      "media_duration_sec": null,
+      "time_limit_sec": 15,
+      "options_en": [
+        "Sydney",
+        "Melbourne",
+        "Canberra",
+        "Perth"
+      ],
+      "host_note": "Sidney ile Melbourne anlaşamayınca sıfırdan kurulmuş bir şehir.",
+      "reveal_media_type": "none",
+      "reveal_media_url": null,
+      "reveal_youtube_id": null,
+      "reveal_youtube_start": null,
+      "reveal_youtube_end": null,
+      "reveal_media_duration_sec": null,
+      "text": "Avustralya'nın başkenti neresi?",
+      "options": [
+        "Sidney",
+        "Melbourne",
+        "Canberra",
+        "Perth"
+      ],
+      "correct_index": 2
+    },
+    {
+      "media_type": "youtube",
+      "media_url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "youtube_id": "aqz-KE-bpKQ",
+      "youtube_start": 69,
+      "youtube_end": 77,
+      "media_duration_sec": 8,
+      "time_limit_sec": 20,
+      "options_en": [
+        "An apple",
+        "A bird",
+        "A butterfly",
+        "A squirrel"
+      ],
+      "host_note": "Cevap sahnesi olan bir video sorusu: cevap açıklanınca “Sahneyi göster”e bas. Film: Big Buck Bunny, © Blender Foundation, CC BY 3.0.",
+      "reveal_media_type": "youtube",
+      "reveal_media_url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "reveal_youtube_id": "aqz-KE-bpKQ",
+      "reveal_youtube_start": 78,
+      "reveal_youtube_end": 88,
+      "reveal_media_duration_sec": 10,
+      "text": "Tavşanın dikkatini şimdi ne çekecek?",
+      "options": [
+        "Bir elma",
+        "Bir kuş",
+        "Bir kelebek",
+        "Bir sincap"
+      ],
+      "correct_index": 2
+    },
+    {
+      "media_type": "none",
+      "media_url": null,
+      "youtube_id": null,
+      "youtube_start": null,
+      "youtube_end": null,
+      "media_duration_sec": null,
+      "time_limit_sec": 15,
+      "options_en": null,
+      "host_note": "İkisi solungaçlar, biri vücudun geri kalanı için.",
+      "reveal_media_type": "none",
+      "reveal_media_url": null,
+      "reveal_youtube_id": null,
+      "reveal_youtube_start": null,
+      "reveal_youtube_end": null,
+      "reveal_media_duration_sec": null,
+      "text": "Ahtapotun kaç kalbi vardır?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "8"
+      ],
+      "correct_index": 2
+    },
+    {
+      "media_type": "image_url",
+      "media_url": "/samples/shadow.svg",
+      "youtube_id": null,
+      "youtube_start": null,
+      "youtube_end": null,
+      "media_duration_sec": null,
+      "time_limit_sec": 20,
+      "options_en": [
+        "Cat",
+        "Owl",
+        "Fox",
+        "Rabbit"
+      ],
+      "host_note": "Kulakları biraz tartışsınlar, sonra perdeyi aç.",
+      "reveal_media_type": "image_url",
+      "reveal_media_url": "/samples/shadow-answer.svg",
+      "reveal_youtube_id": null,
+      "reveal_youtube_start": null,
+      "reveal_youtube_end": null,
+      "reveal_media_duration_sec": null,
+      "text": "Bu kimin gölgesi?",
+      "options": [
+        "Kedi",
+        "Baykuş",
+        "Tilki",
+        "Tavşan"
+      ],
+      "correct_index": 1
+    },
+    {
+      "media_type": "none",
+      "media_url": null,
+      "youtube_id": null,
+      "youtube_start": null,
+      "youtube_end": null,
+      "media_duration_sec": null,
+      "time_limit_sec": 20,
+      "options_en": [
+        "Sargasso Sea",
+        "Dead Sea",
+        "Coral Sea",
+        "Baltic Sea"
+      ],
+      "host_note": "Atlantik'in içinde; sınırlarını dört okyanus akıntısı çiziyor.",
+      "reveal_media_type": "none",
+      "reveal_media_url": null,
+      "reveal_youtube_id": null,
+      "reveal_youtube_start": null,
+      "reveal_youtube_end": null,
+      "reveal_media_duration_sec": null,
+      "text": "Kıyısı olmayan deniz hangisi?",
+      "options": [
+        "Sargasso Denizi",
+        "Ölü Deniz",
+        "Mercan Denizi",
+        "Baltık Denizi"
+      ],
+      "correct_index": 0
+    },
+    {
+      "media_type": "none",
+      "media_url": null,
+      "youtube_id": null,
+      "youtube_start": null,
+      "youtube_end": null,
+      "media_duration_sec": null,
+      "time_limit_sec": 20,
+      "options_en": [
+        "Strawberry",
+        "Raspberry",
+        "Banana",
+        "Blackberry"
+      ],
+      "host_note": "",
+      "reveal_media_type": "none",
+      "reveal_media_url": null,
+      "reveal_youtube_id": null,
+      "reveal_youtube_start": null,
+      "reveal_youtube_end": null,
+      "reveal_media_duration_sec": null,
+      "text": "Bir botanikçiye göre bunlardan hangisi üzümsü meyvedir?",
+      "options": [
+        "Çilek",
+        "Ahududu",
+        "Muz",
+        "Böğürtlen"
+      ],
+      "correct_index": 2
+    },
+    {
+      "media_type": "none",
+      "media_url": null,
+      "youtube_id": null,
+      "youtube_start": null,
+      "youtube_end": null,
+      "media_duration_sec": null,
+      "time_limit_sec": 20,
+      "options_en": [
+        "Chewing gum",
+        "A can of soup",
+        "A newspaper",
+        "A bar of soap"
+      ],
+      "host_note": "Ohio'nun Troy kentinde bir paket Wrigley's Juicy Fruit.",
+      "reveal_media_type": "none",
+      "reveal_media_url": null,
+      "reveal_youtube_id": null,
+      "reveal_youtube_start": null,
+      "reveal_youtube_end": null,
+      "reveal_media_duration_sec": null,
+      "text": "1974'te bir markette barkodu okutulan ilk ürün neydi?",
+      "options": [
+        "Sakız",
+        "Bir kutu çorba",
+        "Bir gazete",
+        "Bir kalıp sabun"
+      ],
+      "correct_index": 0
+    }
+  ]
+}
