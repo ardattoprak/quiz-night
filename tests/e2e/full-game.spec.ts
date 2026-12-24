@@ -11,6 +11,12 @@ async function newPage(browser: Browser, locale = "en-GB"): Promise<Page> {
 
 async function joinAs(browser: Browser, pin: string, nickname: string) {
   const page = await newPage(browser);
+  // Everyone is given the same avatar at first; joining has to sort that out by itself.
+  await page.addInitScript(() => {
+    // Always small, so the first free avatar, but never the same: React names things with it.
+    let n = 0;
+    Math.random = () => (++n % 50_000) / 1e6;
+  });
   await page.goto(`/play/${pin}`);
   await page.getByLabel("Your name").fill(nickname);
   await page.getByRole("button", { name: "Join" }).click();

@@ -35,6 +35,11 @@ export function errorCode(e: unknown): string | null {
   return Object.keys(MESSAGES).find((code) => msg.includes(code)) ?? null;
 }
 
+/** No answer came from the server at all, so whether the step was done is not known. */
+export function isUnreachable(e: unknown): boolean {
+  return errorCode(e) === null && !(typeof e === "object" && e && "code" in e && e.code);
+}
+
 export function errorMessage(e: unknown): string {
   const code = errorCode(e);
   if (code) return translate(MESSAGES[code]);

@@ -28,3 +28,8 @@ export function questionStage(game: Timestamps, serverNowMs: number): StageInfo 
   const window = Math.max(close - open, 1);
   return { stage: "answering", msLeft: close - serverNowMs, fractionLeft: (close - serverNowMs) / window };
 }
+
+/** Whether the game has left the screen it was on. Only the host's steps do that. */
+export function hasMoved(from: Pick<Game, "phase" | "current_index" | "proof_started_at">, to: typeof from): boolean {
+  return from.phase !== to.phase || from.current_index !== to.current_index || (from.proof_started_at ?? null) !== (to.proof_started_at ?? null);
+}

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { errorMessage } from "@/core/errors";
+import { errorCode, errorMessage } from "@/core/errors";
 import type { GameMode, GamePhase, Player } from "@/core/types";
 import type { AvatarItem } from "@/lib/library";
 import { isConfigured, playerClient, rpc } from "@/lib/supabase";
@@ -127,6 +127,11 @@ function PlayerFlow({ pin }: { pin: string }) {
   );
 }
 
+function anyFree(avatars: AvatarItem[], taken: string[]): string | null {
+  const free = avatars.filter((a) => !taken.includes(a.id));
+  return free.length ? free[Math.floor(Math.random() * free.length)].id : null;
+}
+
 function JoinForm({
   pin,
   client,
@@ -142,10 +147,9 @@ function JoinForm({
   const { avatars } = useLibrary();
   const [nickname, setNickname] = useState("");
   const [taken, setTaken] = useState(initiallyTaken);
-  const [avatar, setAvatar] = useState<string | null>(() => {
-    const free = avatars.filter((a) => !initiallyTaken.includes(a.id));
-    return free.length ? free[Math.floor(Math.random() * free.length)].id : null;
-  });
+  const [avatar, setAvatar] = useState<string | null>(() => anyFree(avatars, initiallyTaken));
+  // Whether the player picked the avatar, or it is still the one they were given.
+  const [chosen, setChosen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [photo, setPhoto] = useState<File | null>(null);
@@ -166,6 +170,7 @@ function JoinForm({
       const added = await rpc<AvatarItem>(client, "add_photo_avatar", { p_label: nickname.trim() || say("Photo"), p_image: image });
       await reloadLibrary(client, pin);
       setAvatar(added.id);
+      setChosen(true);
       sfx.join();
     } catch (err) {
       setError(errorMessage(err));
@@ -179,20 +184,28 @@ function JoinForm({
     unlockAudio();
     setBusy(true);
     setError(null);
-    try {
-      const me = await rpc<Player>(client, "join_game", { p_pin: pin, p_nickname: nickname, p_avatar: avatar });
-      if (!me?.id) throw new Error("GAME_NOT_FOUND");
-      sfx.join();
-      onJoined(me);
-    } catch (err) {
-      setError(friendly(err));
-      setBusy(false);
-      // Someone was quicker: show which avatars are gone now.
-      const info = await rpc<Peek | null>(client, "peek_game", { p_pin: pin }).catch(() => null);
-      if (info) {
-        const now = info.taken_avatars ?? [];
-        setTaken(now);
-        if (avatar && now.includes(avatar)) setAvatar(null);
+    let wish = avatar;
+    for (let left = 5; ; left--) {
+      try {
+        const me = await rpc<Player>(client, "join_game", { p_pin: pin, p_nickname: nickname, p_avatar: wish });
+        if (!me?.id) throw new Error("GAME_NOT_FOUND");
+        sfx.join();
+        onJoined(me);
+        return;
+      } catch (err) {
+        // Someone was quicker: show which avatars are gone now.
+        const info = await rpc<Peek | null>(client, "peek_game", { p_pin: pin }).catch(() => null);
+        const now = info?.taken_avatars ?? [];
+        if (info) setTaken(now);
+        if (wish && now.includes(wish)) {
+          // An avatar the player did not pick is simply swapped for a free one.
+          wish = chosen ? null : anyFree(avatars, now);
+          setAvatar(wish);
+          if (wish && left > 0 && errorCode(err) === "AVATAR_TAKEN") continue;
+        }
+        setError(friendly(err));
+        setBusy(false);
+        return;
       }
     }
   };
@@ -245,7 +258,10 @@ function JoinForm({
                   key={a.id}
                   type="button"
                   disabled={gone}
-                  onClick={() => setAvatar(a.id)}
+                  onClick={() => {
+                    setAvatar(a.id);
+                    setChosen(true);
+                  }}
                   className={`group flex flex-col items-center gap-1 rounded-2xl p-1 transition ${
                     mine ? "scale-110 bg-frame/90" : gone ? "opacity-25 grayscale" : "hover:-translate-y-1 hover:bg-veil/10"
                   }`}

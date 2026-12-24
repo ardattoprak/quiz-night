@@ -4,8 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import QRCode from "qrcode";
-import { errorMessage } from "@/core/errors";
-import { questionStage, type QuestionStage } from "@/core/stage";
+import { errorMessage, isUnreachable } from "@/core/errors";
+import { hasMoved, questionStage, type QuestionStage } from "@/core/stage";
 import { TEAM_PRESETS } from "@/core/theme";
 import { isVideo, proofOf, type Game, type Player, type Question, type Team } from "@/core/types";
 import { playerRows, teamRows } from "@/lib/boards";
@@ -83,12 +83,13 @@ function useAutoPilot(
   isLast: boolean,
   busy: boolean,
   now: () => number,
-  call: (fn: string, args: Record<string, unknown>) => Promise<Game | undefined>,
+  call: (fn: string, args: Record<string, unknown>) => Promise<Game | "unreachable" | undefined>,
 ) {
   // Kept per game, so a refresh in the middle of the night keeps it on.
   const storageKey = `qn-auto-${gameId}`;
   const [auto, setAutoState] = useState(() => localStorage.getItem(storageKey) === "1");
   const fired = useRef<string | null>(null);
+  const [tries, setTries] = useState(0);
   const setAuto = useCallback(
     (on: boolean) => {
       fired.current = null;
@@ -104,11 +105,19 @@ function useAutoPilot(
     if (!step || !game || busy || fired.current === step.key) return;
     const id = setTimeout(async () => {
       fired.current = step.key;
-      // A failed step stops automatic mode, so it does not retry in a loop.
-      if (!(await call(step.fn, { p_game_id: game.id }))) setAuto(false);
+      const result = await call(step.fn, { p_game_id: game.id });
+      if (result === "unreachable") {
+        // The internet is gone for a moment: the same step again, until it is back.
+        await new Promise((r) => setTimeout(r, 2000));
+        if (fired.current === step.key) fired.current = null;
+        setTries((n) => n + 1);
+      } else if (!result) {
+        // The server refused the step; trying again would only loop.
+        setAuto(false);
+      }
     }, Math.max(0, step.at - now()));
     return () => clearTimeout(id);
-  }, [step, game, busy, now, call, setAuto]);
+  }, [step, game, busy, now, call, setAuto, tries]);
 
   return { auto, setAuto, step };
 }
@@ -118,7 +127,7 @@ export function HostConsole() {
   const { id: gameId } = useParams<{ id: string }>();
   const { client } = useAdmin();
   const router = useRouter();
-  const { game, players, teams, error: loadError, connected } = useGameState(client, gameId);
+  const { game, players, teams, error: loadError, connected, refetch } = useGameState(client, gameId);
   const { now, ready: clockReady } = useServerClock(client);
   const [questions, setQuestions] = useState<Map<string, Question>>(new Map());
   const [busy, setBusy] = useState(false);
@@ -142,12 +151,20 @@ export function HostConsole() {
       try {
         return await rpc<Game>(client, fn, args);
       } catch (e) {
+        // On a bad connection the step can be done and its reply lost; the browser
+        // may then send it again and be refused. If the game moved on, all is well.
+        const { data } = await client.from("games").select("*").eq("id", gameId).maybeSingle<Game>();
+        if (data && game && hasMoved(game, data)) {
+          await refetch();
+          return data;
+        }
         setError(errorMessage(e));
+        if (isUnreachable(e)) return "unreachable" as const;
       } finally {
         setBusy(false);
       }
     },
-    [client],
+    [client, gameId, game, refetch],
   );
 
   const active = useMemo(() => players.filter((p) => !p.is_kicked), [players]);
@@ -271,7 +288,7 @@ export function HostConsole() {
           busy={busy}
           onReplay={async () => {
             const g = await call("create_game", { p_quiz_id: game.quiz_id, p_mode: game.mode });
-            if (g) router.push(`/admin/game/${g.id}`);
+            if (g && g !== "unreachable") router.push(`/admin/game/${g.id}`);
           }}
         />
       )}

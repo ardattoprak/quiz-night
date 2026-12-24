@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { answerPoints, teamAverage } from "@/core/scoring";
-import { questionStage } from "@/core/stage";
+import { hasMoved, questionStage } from "@/core/stage";
 import { estimateOffset, measureOffset } from "@/core/clock";
 import { standings } from "@/core/ranking";
 import { parseYouTube } from "@/core/youtube";
-import { errorMessage } from "@/core/errors";
+import { errorMessage, isUnreachable } from "@/core/errors";
 import { exportQuiz, parseQuizFile } from "@/core/quiz-io";
 import { localizedOptions, type Question, type Quiz } from "@/core/types";
 
@@ -16,6 +16,23 @@ describe("answerPoints", () => {
     expect(answerPoints(30_000, 20_000)).toBe(500);
     expect(answerPoints(-5, 20_000)).toBe(1000);
     expect(answerPoints(100, 0)).toBe(0);
+  });
+});
+
+describe("a step whose reply got lost", () => {
+  const at = { phase: "question", current_index: 3, proof_started_at: null } as const;
+
+  it("counts as done once the game left the screen", () => {
+    expect(hasMoved(at, { ...at })).toBe(false);
+    expect(hasMoved(at, { ...at, phase: "reveal" })).toBe(true);
+    expect(hasMoved({ ...at, phase: "leaderboard" }, { ...at, current_index: 4 })).toBe(true);
+    expect(hasMoved({ ...at, phase: "reveal" }, { ...at, phase: "reveal", proof_started_at: "2026-01-01T00:00:00+00:00" })).toBe(true);
+  });
+
+  it("is told apart from a step the server refused", () => {
+    expect(isUnreachable({ message: "TypeError: Failed to fetch", code: "" })).toBe(true);
+    expect(isUnreachable({ message: "BAD_PHASE", code: "P0001" })).toBe(false);
+    expect(isUnreachable({ message: "permission denied", code: "42501" })).toBe(false);
   });
 });
 

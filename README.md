@@ -33,19 +33,19 @@ The terminal shows the address and the host's sign-in. Open the player page in a
 
 You need a free [GitHub](https://github.com), [Supabase](https://supabase.com) (the database) and [Vercel](https://vercel.com) (the site) account.
 
-**1. Create a Supabase project.** Any name, and the region closest to your friends. The other options can stay as they are.
+**1. Create a Supabase project.** Any name, and the region closest to your friends. For the database password press *Generate a password*; the game never uses it. The other options can stay as they are.
 
-**2. Add yourself as the host.** [Authentication → Users](https://supabase.com/dashboard/project/_/auth/users) → *Add user* → *Create new user*. This e-mail and password are how you will sign in to the game.
+**2. Add yourself as the host.** [Authentication → Users](https://supabase.com/dashboard/project/_/auth/users) → *Add user* → *Create new user*. This e-mail and password are how you will sign in to the game. Do this before step 4: the installation makes the only account it finds the host.
 
-**3. Let players in.** [Authentication → Sign In / Providers](https://supabase.com/dashboard/project/_/auth/providers) → turn on *Allow anonymous sign-ins* → *Save*.
+**3. Let players in.** [Authentication → Sign In / Providers](https://supabase.com/dashboard/project/_/auth/providers) → turn on *Allow anonymous sign-ins* → *Save changes*. The orange warning next to it is expected; the file in the next step limits what players can see.
 
-**4. Install the database.** Copy the whole of [`supabase/setup.sql`](supabase/setup.sql), paste it into the [SQL Editor](https://supabase.com/dashboard/project/_/sql/new) and press *Run*. Supabase warns that the script changes things; in a new project that is what you want, so confirm.
+**4. Install the database.** Copy the whole of [`supabase/setup.sql`](supabase/setup.sql), paste it into the [SQL Editor](https://supabase.com/dashboard/project/_/sql/new) and press *Run*. If Supabase asks you to confirm, accept. The result should say `Ready. Host: your e-mail`. If it says *there is no host yet*, do step 2, then run `select private.add_host('your e-mail');` in a new query.
 
 **5. Publish the site.**
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fardattoprak%2Fquiz-night&project-name=quiz-night&repository-name=quiz-night&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY&envDescription=From%20the%20Connect%20window%20of%20your%20Supabase%20project&envLink=https%3A%2F%2Fgithub.com%2Fardattoprak%2Fquiz-night%23put-it-online)
 
-Vercel makes your own copy of this repository and asks for two values. Both are in the [*Connect*](https://supabase.com/dashboard/project/_?showConnect=true) window of your Supabase project:
+Choose *GitHub* on the page that opens. If this is your first time connecting Vercel, give it access with *Select Git Scope* → *Add GitHub Scope*. Press *Create*, and Vercel makes your own private copy of this repository and asks for two values. Both are in the [*Connect*](https://supabase.com/dashboard/project/_?showConnect=true) window of your Supabase project, under `.env.local`, with the same names. Paste them and press *Deploy*:
 
 | Name | Looks like |
 | --- | --- |

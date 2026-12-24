@@ -33,19 +33,19 @@ Adres ve sunucu girişi terminalde yazar. Oyuncu sayfasını birkaç sekmede dah
 
 Ücretsiz birer [GitHub](https://github.com), [Supabase](https://supabase.com) (veritabanı) ve [Vercel](https://vercel.com) (site) hesabı gerekir.
 
-**1. Supabase projesi aç.** Adı fark etmez; bölge olarak arkadaşlarına en yakın olanı seç. Diğer ayarlar olduğu gibi kalabilir.
+**1. Supabase projesi aç.** Adı fark etmez; bölge olarak arkadaşlarına en yakın olanı seç. Veritabanı şifresi için *Generate a password*'e bas; oyun bu şifreyi hiç kullanmaz. Diğer ayarlar olduğu gibi kalabilir.
 
-**2. Kendini sunucu olarak ekle.** [Authentication → Users](https://supabase.com/dashboard/project/_/auth/users) → *Add user* → *Create new user*. Oyuna bu e-posta ve şifreyle gireceksin.
+**2. Kendini sunucu olarak ekle.** [Authentication → Users](https://supabase.com/dashboard/project/_/auth/users) → *Add user* → *Create new user*. Oyuna bu e-posta ve şifreyle gireceksin. Bunu 4. adımdan önce yap: kurulum, bulduğu tek hesabı sunucu yapar.
 
-**3. Oyunculara kapıyı aç.** [Authentication → Sign In / Providers](https://supabase.com/dashboard/project/_/auth/providers) → *Allow anonymous sign-ins* seçeneğini aç → *Save*.
+**3. Oyunculara kapıyı aç.** [Authentication → Sign In / Providers](https://supabase.com/dashboard/project/_/auth/providers) → *Allow anonymous sign-ins* seçeneğini aç → *Save changes*. Yanında çıkan turuncu uyarı normaldir; oyuncuların neyi görebileceğini sonraki adımdaki dosya sınırlar.
 
-**4. Veritabanını kur.** [`supabase/setup.sql`](supabase/setup.sql) dosyasının tamamını kopyala, [SQL Editor](https://supabase.com/dashboard/project/_/sql/new)'a yapıştır, *Run*'a bas. Supabase, komutun değişiklik yapacağını söyler; yeni bir projede istediğin de bu, onayla.
+**4. Veritabanını kur.** [`supabase/setup.sql`](supabase/setup.sql) dosyasının tamamını kopyala, [SQL Editor](https://supabase.com/dashboard/project/_/sql/new)'a yapıştır, *Run*'a bas. Supabase onay isterse kabul et. Sonuçta `Ready. Host: e-postan` yazmalı. *there is no host yet* yazıyorsa 2. adımı yap, sonra yeni bir sorguda `select private.add_host('e-postan');` çalıştır.
 
 **5. Siteyi yayınla.**
 
 [![Vercel ile yayınla](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fardattoprak%2Fquiz-night&project-name=quiz-night&repository-name=quiz-night&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY&envDescription=From%20the%20Connect%20window%20of%20your%20Supabase%20project&envLink=https%3A%2F%2Fgithub.com%2Fardattoprak%2Fquiz-night%23put-it-online)
 
-Vercel bu deponun sana ait bir kopyasını çıkarır ve iki değer sorar. İkisi de Supabase projendeki [*Connect*](https://supabase.com/dashboard/project/_?showConnect=true) penceresinde yazar:
+Açılan sayfada *GitHub*'ı seç. Vercel'i ilk kez bağlıyorsan *Select Git Scope* → *Add GitHub Scope* ile izin ver. *Create*'e basınca Vercel bu deponun sana ait gizli bir kopyasını çıkarır ve iki değer sorar. İkisi de Supabase projendeki [*Connect*](https://supabase.com/dashboard/project/_?showConnect=true) penceresinde, `.env.local` başlığının altında aynı adlarla yazar. Yapıştır ve *Deploy*'a bas:
 
 | Ad | Neye benzer |
 | --- | --- |
