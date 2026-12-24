@@ -60,15 +60,16 @@ Vercel bu deponun sana ait bir kopyasını çıkarır ve iki değer sorar. İkis
 
 1. Oyunu aç. Bir PIN ve bir karekod çıkar; birini arkadaşlarına gönder.
 2. Herkes kendi telefonundan ya da bilgisayarından katılır. Yanında bir görüntülü görüşme, işin yarı keyfi.
-3. *Oyunu başlat*'a bas. Sonrası tek büyük düğme; istersen otomatik modu aç, sen de oyna.
+3. *Oyunu başlat*'a bas. Sonrası tek büyük düğme; istersen otomatik modu aç, *Oyuncu ekranını yeni sekmede aç* ile sen de katıl. Oyunu ilerleten sunucu sekmesi olduğu için o açık kalsın.
 
 ## Bilmende fayda var
 
 - **Proje uykuya geçtiyse.** Supabase, ücretsiz projeleri yaklaşık bir hafta kullanılmayınca durdurur ve önce e-posta atar. Projeyi panelde açıp *Restore*'a bas.
 - **Herkes aynı Wi-Fi'daysa.** Supabase, aynı adresten saatte 30 yeni oyuncuya izin verir. Aynı odada daha kalabalıksanız *Authentication → Rate Limits* altından yükselt.
+- **Sekmeyi kapatma.** Sayfayı yenileyen kaldığı yerden devam eder; sekmeyi kapatıp yeniden açan, oyuna yeni bir oyuncu olarak girer.
 - **İkinci bir sunucu.** Kullanıcıyı 2. adımdaki gibi ekle, sonra SQL Editor'da `select private.add_host('arkadas@example.com');` çalıştır.
 - **Quiz'lerin dosya olarak.** Her quiz'i JSON olarak indirip başka yere aktarabilirsin. Biçimi [`public/samples/quiz.tr.json`](public/samples/quiz.tr.json) gösterir.
-- **Eklediğin görsel, müzik ve klipler** senin sorumluluğunda: kullanma hakkın olanları ekle.
+- **Eklediğin görsel, müzik ve klipler** senin sorumluluğunda: kullanma hakkın olanları ekle. Yüklediğin bir dosyayı, rastgele üretilen adresini bilen herkes açabilir.
 
 ## Nasıl çalışıyor?
 

@@ -60,15 +60,16 @@ Vercel makes your own copy of this repository and asks for two values. Both are 
 
 1. Open a game. You get a PIN and a QR code; send either to your friends.
 2. Everyone joins from their own phone or computer. A video call next to it is half the fun.
-3. Press *Start*. From there you press one big button, or turn on automatic mode and play along.
+3. Press *Start*. From there you press one big button, or turn on automatic mode and join in yourself with *Open a player screen in a new tab*. Keep the host tab open: it is what moves the game along.
 
 ## Good to know
 
 - **It fell asleep.** Supabase pauses a free project after about a week without use, and e-mails you before it does. Open the project in the dashboard and press *Restore*.
 - **Everyone on one Wi-Fi.** Supabase allows 30 new players per hour from one address. With a bigger crowd in one room, raise it under *Authentication → Rate Limits*.
+- **Keep the tab.** A refreshed page carries on where it was; closing the tab and opening it again joins as a new player.
 - **Another host.** Add the user as in step 2, then run `select private.add_host('friend@example.com');` in the SQL Editor.
 - **Your quizzes as files.** Download any quiz as JSON and import it elsewhere. [`public/samples/quiz.en.json`](public/samples/quiz.en.json) shows the format.
-- **Pictures, music and clips** you add are your responsibility: use what you are allowed to use.
+- **Pictures, music and clips** you add are your responsibility: use what you are allowed to use. Anyone who knows the random address of an uploaded file can open it.
 
 ## How it works
 
